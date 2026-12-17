@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Progressione</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/logo.svg" alt="" class="logo">
+    <div>
+      <h1>PROGRESSIONE</h1>
+      <p id="oggiData" class="sub"></p>
+    </div>
+    <button id="btnNotifiche" class="icon-btn" title="Notifiche">🔔</button>
+  </header>
+
+  <main>
+    <!-- OGGI -->
+    <section id="tab-oggi" class="tab attiva">
+      <div class="riepilogo">
+        <span id="contatore">0/0</span>
+        <span class="sub">fatti oggi</span>
+      </div>
+      <div id="listaOggi"></div>
+      <p id="vuotoOggi" class="vuoto">Nessuna categoria. Aggiungila in <b>Categorie</b>.</p>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="tab-video" class="tab">
+      <select id="filtroVideo"></select>
+      <div id="listaVideo"></div>
+      <p id="vuotoVideo" class="vuoto">Nessun video salvato.</p>
+    </section>
+
+    <!-- CATEGORIE -->
+    <section id="tab-categorie" class="tab">
+      <form id="formCat" class="card form">
+        <input id="nomeCat" placeholder="Nome (es. Creatina)" required maxlength="40">
+        <label class="sub">Promemoria alle
+          <input id="oraCat" type="time" value="09:00">
+        </label>
+        <button type="submit" class="btn">Aggiungi</button>
+      </form>
+      <div id="listaCat"></div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button data-tab="oggi" class="attiva">Oggi</button>
+    <button data-tab="video">Video</button>
+    <button data-tab="categorie">Categorie</button>
+  </nav>
+
+  <input id="inputVideo" type="file" accept="video/*" capture="environment" hidden>
+
+  <div id="player" class="modal" hidden>
+    <div class="modal-box">
+      <video id="videoPlayer" controls playsinline></video>
+      <p id="playerInfo" class="sub"></p>
+      <div class="riga">
+        <button id="eliminaVideo" class="btn rosso">Elimina</button>
+        <button id="chiudiPlayer" class="btn">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
