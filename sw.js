@@ -1,7 +1,7 @@
 importScripts('db.js');
 
-const CACHE = 'progressione-v1';
-const FILE = ['./', 'index.html', 'style.css', 'app.js', 'db.js', 'manifest.json',
+const CACHE = 'progressione-v2';
+const FILE = ['./', 'index.html', 'style.css', 'app.js', 'db.js', 'manifest.json', 'sweetalert2.all.min.js',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,11 @@ async function controllaPromemoria() {
   const segnati = await DB.tutti('segnati');
   const fatti = new Set(segnati.filter(s => s.data === oggi).map(s => s.catId));
   const notificato = (await DB.prendi('impostazioni', 'notificato')) || { k: 'notificato', v: {} };
-  const daFare = cat.filter(c => !fatti.has(c.id) && c.ora <= ora && notificato.v[c.id] !== oggi);
+  const giorno = new Date().getDay();
+  const daFare = cat.filter(c => {
+    const giorni = Array.isArray(c.giorni) && c.giorni.length ? c.giorni : [0, 1, 2, 3, 4, 5, 6];
+    return giorni.includes(giorno) && !fatti.has(c.id) && c.ora <= ora && notificato.v[c.id] !== oggi;
+  });
   for (const c of daFare) {
     await self.registration.showNotification('Progressione', {
       body: `Hai fatto "${c.nome}" oggi?`,

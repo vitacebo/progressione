@@ -13,63 +13,69 @@
 <body>
   <header class="top">
     <img src="icons/logo.svg" alt="" class="logo">
-    <div>
+    <div class="titolo">
       <h1>PROGRESSIONE</h1>
       <p id="oggiData" class="sub"></p>
     </div>
-    <button id="btnNotifiche" class="icon-btn" title="Notifiche">🔔</button>
+    <div class="azioni-top">
+      <button id="btnNotifiche" class="icon-btn" aria-label="Attiva notifiche"></button>
+      <button id="btnNuova" class="icon-btn" aria-label="Nuova categoria"></button>
+    </div>
   </header>
 
   <main>
-    <!-- OGGI -->
-    <section id="tab-oggi" class="tab attiva">
-      <div class="riepilogo">
-        <span id="contatore">0/0</span>
-        <span class="sub">fatti oggi</span>
-      </div>
-      <div id="listaOggi"></div>
-      <p id="vuotoOggi" class="vuoto">Nessuna categoria. Aggiungila in <b>Categorie</b>.</p>
-    </section>
-
-    <!-- VIDEO -->
-    <section id="tab-video" class="tab">
-      <select id="filtroVideo"></select>
-      <div id="listaVideo"></div>
-      <p id="vuotoVideo" class="vuoto">Nessun video salvato.</p>
-    </section>
-
-    <!-- CATEGORIE -->
-    <section id="tab-categorie" class="tab">
-      <form id="formCat" class="card form">
-        <input id="nomeCat" placeholder="Nome (es. Creatina)" required maxlength="40">
-        <label class="sub">Promemoria alle
-          <input id="oraCat" type="time" value="09:00">
-        </label>
-        <button type="submit" class="btn">Aggiungi</button>
-      </form>
-      <div id="listaCat"></div>
-    </section>
+    <div id="lista"></div>
+    <div id="vuoto" class="vuoto" hidden>
+      <p>Nessuna categoria.</p>
+      <p class="sub">Tocca <b>+</b> in alto per aggiungerne una.</p>
+    </div>
   </main>
 
-  <nav class="bottom">
-    <button data-tab="oggi" class="attiva">Oggi</button>
-    <button data-tab="video">Video</button>
-    <button data-tab="categorie">Categorie</button>
-  </nav>
-
-  <input id="inputVideo" type="file" accept="video/*" capture="environment" hidden>
-
-  <div id="player" class="modal" hidden>
-    <div class="modal-box">
-      <video id="videoPlayer" controls playsinline></video>
-      <p id="playerInfo" class="sub"></p>
-      <div class="riga">
-        <button id="eliminaVideo" class="btn rosso">Elimina</button>
-        <button id="chiudiPlayer" class="btn">Chiudi</button>
+  <!-- Nuova categoria -->
+  <div id="sheetNuova" class="modal" hidden>
+    <form id="formCat" class="sheet">
+      <div class="sheet-testa">
+        <h2>Nuova categoria</h2>
+        <button type="button" class="icon-btn chiudi" data-chiudi="sheetNuova" aria-label="Chiudi"></button>
       </div>
+      <label class="etichetta" for="nomeCat">Nome</label>
+      <input id="nomeCat" placeholder="es. Creatina" required maxlength="40" autocomplete="off">
+      <span class="etichetta">Giorni della notifica</span>
+      <div id="giorniCat" class="giorni"></div>
+      <label class="etichetta" for="oraCat">Ora della notifica</label>
+      <input id="oraCat" type="time" value="09:00" required>
+      <button type="submit" class="btn">Aggiungi</button>
+    </form>
+  </div>
+
+  <!-- Video di una categoria -->
+  <div id="sheetVideo" class="modal" hidden>
+    <div class="sheet alta">
+      <div class="sheet-testa">
+        <h2 id="titoloVideo"></h2>
+        <button type="button" class="icon-btn chiudi" data-chiudi="sheetVideo" aria-label="Chiudi"></button>
+      </div>
+      <div id="listaVideo"></div>
     </div>
   </div>
 
+  <!-- Player -->
+  <div id="player" class="modal scuro" hidden>
+    <div class="player-box">
+      <div class="sheet-testa">
+        <p id="playerInfo" class="sub"></p>
+        <div class="riga">
+          <button id="eliminaVideo" class="btn-cestino" aria-label="Elimina video"></button>
+          <button id="chiudiPlayer" class="icon-btn chiudi" aria-label="Chiudi"></button>
+        </div>
+      </div>
+      <video id="videoPlayer" controls playsinline></video>
+    </div>
+  </div>
+
+  <input id="inputVideo" type="file" accept="video/*" capture="environment" hidden>
+
+  <script src="sweetalert2.all.min.js"></script>
   <script src="db.js"></script>
   <script src="app.js"></script>
 </body>
