@@ -1,6 +1,6 @@
 importScripts('db.js');
 
-const CACHE = 'progressione-v2';
+const CACHE = 'progressione-v3';
 const FILE = ['./', 'index.html', 'style.css', 'app.js', 'db.js', 'manifest.json', 'sweetalert2.all.min.js',
   'icons/logo.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 

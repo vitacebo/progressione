@@ -100,6 +100,7 @@ function disegnaLista() {
     el.className = 'card' + (ok ? ' fatta' : '');
     el.style.animationDelay = (i * 40) + 'ms';
     el.innerHTML = `
+      <button class="icon-btn elimina-card" data-a="elimina" aria-label="Elimina categoria">${ICONA.cestino}</button>
       <div class="card-testa">
         <button class="check ${ok ? 'fatto' : ''}" aria-pressed="${ok}" aria-label="Segna come fatto">${ICONA.check}</button>
         <div class="card-info">
@@ -116,7 +117,6 @@ function disegnaLista() {
         <div class="card-azioni">
           <button class="icon-btn" data-a="video" aria-label="Aggiungi video">${ICONA.piu}</button>
           <button class="icon-btn" data-a="vedi" aria-label="Vedi video">${ICONA.occhio}</button>
-          <button class="btn-cestino" data-a="elimina" aria-label="Elimina categoria">${ICONA.cestino}</button>
         </div>
       </div>`;
     el.querySelector('.card-nome').textContent = c.nome;

@@ -11,12 +11,13 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
 svg { display:block; }
 
 /* ---------- HEADER ---------- */
-.top { display:flex; align-items:flex-start; gap:12px; padding:16px; padding-top:calc(16px + env(safe-area-inset-top)); border-bottom:1px solid var(--bordo); position:sticky; top:0; background:rgba(0,0,0,.9); backdrop-filter:blur(10px); z-index:10; }
+.top { display:flex; flex-direction:column; gap:12px; padding:16px; padding-top:calc(16px + env(safe-area-inset-top)); border-bottom:1px solid var(--bordo); position:sticky; top:0; background:rgba(0,0,0,.9); backdrop-filter:blur(10px); z-index:10; }
 .logo { width:44px; height:44px; border-radius:12px; border:1px solid var(--bordo); }
-.titolo { flex:1; padding-top:2px; }
+.marchio { display:flex; align-items:center; justify-content:center; gap:12px; }
+.titolo { text-align:left; }
 h1 { font-size:18px; letter-spacing:3px; }
 .sub { color:var(--grigio); font-size:13px; }
-.azioni-top { display:flex; flex-direction:column; gap:8px; }
+.azioni-top { display:flex; justify-content:space-between; }
 
 .icon-btn { width:44px; height:44px; border-radius:50%; background:transparent; border:1.5px solid #fff; color:#fff; display:grid; place-items:center; transition:transform var(--t-veloce), background var(--t-veloce); }
 .icon-btn svg { width:22px; height:22px; }
@@ -27,10 +28,11 @@ h1 { font-size:18px; letter-spacing:3px; }
 main { padding:16px; }
 
 /* ---------- CARD CATEGORIA ---------- */
-.card { background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--bordo); border-radius:20px; padding:16px; margin-bottom:14px; animation:entra var(--t-medio) var(--ease-out) both; transition:border-color var(--t-medio); }
+.card { position:relative; background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--bordo); border-radius:20px; padding:16px; margin-bottom:14px; animation:entra var(--t-medio) var(--ease-out) both; transition:border-color var(--t-medio); }
 .card.fatta { border-color:rgba(30,215,96,.45); }
 .card-testa { display:flex; align-items:center; gap:14px; }
-.card-info { flex:1; min-width:0; }
+.card-info { flex:1; min-width:0; padding-right:52px; }
+.card .elimina-card { position:absolute; top:14px; right:14px; }
 .card-nome { font-size:18px; font-weight:700; overflow-wrap:anywhere; }
 .meta { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px; color:var(--grigio); font-size:13px; }
 .meta span { display:inline-flex; align-items:center; gap:4px; }
